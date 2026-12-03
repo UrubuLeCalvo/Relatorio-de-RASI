@@ -1,6 +1,6 @@
 Este repositório contém o projeto de uma aplicação web moderna, migrando de um ambiente simples para uma arquitetura de produção orquestrada com Docker Compose. O sistema é dividido em três containers independentes: Apache, Flask e MySQL.
 
-<h1>Arquitetura<h1>
+<h1>Arquitetura<\h1>
 Navegador: Acede via HTTP na porta 80.
 
 Apache (httpd:2.4): Atua como Proxy Reverso, recebendo o tráfego externo e encaminhando internamente para o Flask.
@@ -9,7 +9,7 @@ Flask (python:3.14-slim): Processa a lógica da aplicação e as rotas web.
 
 MySQL (mysql:8.0): Armazena os dados da aplicação num volume persistente (mysql_data).
 
-<h1>Estrutura de Ficheiros<h1>
+<h1>Estrutura de Ficheiros<\h1>
 text
 projeto-flask/
 ├── app/
@@ -88,7 +88,8 @@ services:
 
 volumes:
   mysql_data:
-2. httpd.conf (Proxy Reverso)
+  
+<h2>2. httpd.conf (Proxy Reverso)<\h2>
 apache
 Listen 80
 LoadModule proxy_module modules/mod_proxy.so
@@ -134,7 +135,8 @@ def alunos():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
-Notas de Arquitetura (Troubleshooting)
+    
+<\h1>Notas de Arquitetura (Troubleshooting)<\h1>
 Comunicação Interna: O Flask liga-se ao MySQL usando o host db, e não localhost. O Docker Compose cria uma rede interna onde os nomes dos serviços funcionam como endereços.
 
 Portas: O Apache publica a porta 80 (acessível de fora). O Flask usa apenas expose: 5000 (acessível apenas internamente pelo Apache).
