@@ -1,6 +1,6 @@
 Este repositório contém o projeto de uma aplicação web moderna, migrando de um ambiente simples para uma arquitetura de produção orquestrada com Docker Compose. O sistema é dividido em três containers independentes: Apache, Flask e MySQL.
 
-Arquitetura
+<h1>Arquitetura<h1>
 Navegador: Acede via HTTP na porta 80.
 
 Apache (httpd:2.4): Atua como Proxy Reverso, recebendo o tráfego externo e encaminhando internamente para o Flask.
@@ -9,18 +9,19 @@ Flask (python:3.14-slim): Processa a lógica da aplicação e as rotas web.
 
 MySQL (mysql:8.0): Armazena os dados da aplicação num volume persistente (mysql_data).
 
-Estrutura de Ficheiros
+<h1>Estrutura de Ficheiros<h1>
 text
 projeto-flask/
 ├── app/
-│   ├── app.py               # Código da aplicação Flask
-│   └── requirements.txt     # Dependências (Flask e MySQL)
-├── Dockerfile               # Instruções de build da imagem Flask
-├── compose.yaml             # Orquestração dos 3 containers
-├── httpd.conf               # Configuração do Proxy Reverso do Apache
-├── .env                     # Senhas e variáveis de ambiente
-└── .gitignore               # Ficheiros ignorados pelo Git
-🚀 Como Executar
+│   ├── app.py               
+│   └── requirements.txt    
+├── Dockerfile            
+├── compose.yaml             
+├── httpd.conf               
+├── .env                    
+└── .gitignore   
+
+<h1>Como Executar<h1>
 Configurar variáveis de ambiente:
 Cria um ficheiro .env na raiz com as senhas:
 
@@ -38,14 +39,15 @@ bash
 docker compose ps
 (Deves ver os 3 serviços ativos, com o MySQL em estado healthy).
 
-Aceder à aplicação:
+<h1>Aceder à aplicação:<h1>
 
 Página Inicial: http://IP_DA_VM/
 
 Dados do MySQL: http://IP_DA_VM/alunos
 
-Códigos Principais
-1. compose.yaml
+<h1>Códigos Principais<\h1>
+<h2>1. compose.yaml<\h2>
+  
 yaml
 services:
   db:
